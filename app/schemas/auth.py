@@ -17,3 +17,14 @@ class TokenResponse(BaseModel):
     token_type: str | None = None
     expires_in: int | None = None
     user: dict | None = None
+
+
+class RefreshRequest(BaseModel):
+    refresh_token: str = Field(min_length=1)
+
+class PasswordResetRequest(BaseModel):
+    email: EmailStr
+
+class PasswordUpdateRequest(BaseModel):
+    access_token: str = Field(min_length=1)
+    new_password: str = Field(min_length=8, max_length=72)

@@ -9,6 +9,7 @@ class Settings(BaseSettings):
 
     SUPABASE_URL: str
     SUPABASE_ANON_KEY: str
+    RESET_REDIRECT_URL: str = "http://127.0.0.1:8001/api/v1/auth/reset-password/callback"
 
     model_config = SettingsConfigDict(
         env_file=".env",

@@ -1,21 +1,31 @@
+
 from logging.config import fileConfig
 
 from sqlalchemy import create_engine, pool
+
 from alembic import context
 
 from app.core.config import settings
 from app.database.connection import Base
 from app import models
 
+
+# Get Alembic configuration
 config = context.config
 
+
+# Configure logging
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
+
+# Use the application's database configuration
 target_metadata = Base.metadata
 
 
-def run_migrations_offline():
+def run_migrations_offline() -> None:
+    """Run migrations without a database connection."""
+
     context.configure(
         url=settings.DATABASE_URL,
         target_metadata=target_metadata,
@@ -28,7 +38,9 @@ def run_migrations_offline():
         context.run_migrations()
 
 
-def run_migrations_online():
+def run_migrations_online() -> None:
+    """Run migrations using a live database connection."""
+
     connectable = create_engine(
         settings.DATABASE_URL,
         poolclass=pool.NullPool,
