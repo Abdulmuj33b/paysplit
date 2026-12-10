@@ -1,0 +1,25 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: paysplit-db
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_USER: paysplit_user
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: paysplit_db
+
+    ports:
+      - "5433:5432"
+
+    volumes:
+      - paysplit_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U paysplit_user -d paysplit_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  paysplit_data:

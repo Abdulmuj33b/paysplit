@@ -1,0 +1,49 @@
+from fastapi import FastAPI, Depends
+from sqlalchemy import text
+from sqlalchemy.orm import Session
+from sqlalchemy.exc import SQLAlchemyError
+
+from app.core.config import settings
+from app.database.connection import get_db
+
+
+app = FastAPI(
+    title="PaySplit API",
+    description="Automated salary allocation and payment management API",
+    version="0.1.0"
+)
+
+
+@app.get("/")
+def root():
+    return {
+        "message": "Welcome to PaySplit API",
+        "status": "running",
+        "version": "0.1.0"
+    }
+
+
+@app.get("/health")
+def health_check():
+    return {
+        "status": "healthy",
+        "service": "paysplit-api"
+    }
+
+
+@app.get("/health/database")
+def database_health(db: Session = Depends(get_db)):
+    try:
+        db.execute(text("SELECT 1"))
+
+        return {
+            "status": "healthy",
+            "database": "connected",
+            "service": settings.APP_NAME
+        }
+
+    except SQLAlchemyError:
+        return {
+            "status": "unhealthy",
+            "database": "disconnected"
+        }
