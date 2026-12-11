@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 from app.database.connection import get_db
 from app.integrations.supabase import supabase_auth
 from app.models.user import User
+from app.services.ledger import ensure_user_wallet
 from app.schemas.auth import (
     RegisterRequest,
     LoginRequest,
@@ -38,6 +39,14 @@ def sync_user(db: Session, auth_user: dict):
         db.add(user)
     else:
         user.email = email
+
+    db.flush()
+
+    ensure_user_wallet(
+        db,
+        user_id=user.id,
+        currency="NGN",
+    )
 
     db.commit()
     db.refresh(user)

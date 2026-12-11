@@ -17,6 +17,14 @@ class Settings(BaseSettings):
     DOJAH_FLOW_URL: str | None = None
     DOJAH_WEBHOOK_SECRET: str | None = None
 
+    # Payment provider configuration
+    PAYMENT_PROVIDER: str = "flutterwave"
+    FLW_BASE_URL: str = "https://api.flutterwave.com/v3"
+    FLW_SECRET_KEY: str
+    FLW_PUBLIC_KEY: str
+    FLW_ENCRYPTION_KEY: str
+    FLW_SECRET_HASH: str
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
