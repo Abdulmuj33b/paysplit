@@ -3,6 +3,9 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import SQLAlchemyError
 from app.api.auth import router as auth_router
+from app.api.beneficiaries import router as beneficiaries_router
+from app.api.split_rules import router as split_rules_router
+from app.api.kyc import router as kyc_router
 
 from app.core.config import settings
 from app.database.connection import get_db
@@ -15,6 +18,9 @@ app = FastAPI(
 )
 
 app.include_router(auth_router)
+app.include_router(beneficiaries_router)
+app.include_router(split_rules_router)
+app.include_router(kyc_router)
 @app.get("/")
 def root():
     return {

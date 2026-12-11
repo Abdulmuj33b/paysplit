@@ -13,3 +13,7 @@ __all__ = [
     "LedgerTransaction",
     "LedgerEntry",
 ]
+
+from app.models.beneficiary import Beneficiary
+from app.models.split_rule import SplitRule
+from app.models.kyc import KYCProfile
