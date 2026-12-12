@@ -1,0 +1,39 @@
+name: PaySplit Background Worker
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run PaySplit worker
+        env:
+          APP_ENV: production
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          DOJAH_APP_ID: ${{ secrets.DOJAH_APP_ID }}
+          DOJAH_SECRET_KEY: ${{ secrets.DOJAH_SECRET_KEY }}
+          FLW_SECRET_KEY: ${{ secrets.FLW_SECRET_KEY }}
+          FLW_PUBLIC_KEY: ${{ secrets.FLW_PUBLIC_KEY }}
+          FLW_ENCRYPTION_KEY: ${{ secrets.FLW_ENCRYPTION_KEY }}
+          FLW_SECRET_HASH: ${{ secrets.FLW_SECRET_HASH }}
+        run: python -m app.scheduler.run_once
