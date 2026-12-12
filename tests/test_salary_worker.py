@@ -8,6 +8,9 @@ from test_salary_execution import prepare_salary
 
 def test_worker_processes_salary_once(db):
     user, payment, _ = prepare_salary(db)
+    _, funding_payment, _ = prepare_salary(db)
+    funding_payment.purpose = "wallet_funding"
+    db.flush()
 
     def session_factory():
         return Session(
@@ -23,6 +26,13 @@ def test_worker_processes_salary_once(db):
     assert first_run["found"] == 1
     assert first_run["processed"] == 1
     assert first_run["failed"] == 0
+
+    funding_cycle = db.scalar(
+        select(SalaryCycle).where(
+            SalaryCycle.payment_id == funding_payment.id
+        )
+    )
+    assert funding_cycle is None
 
     cycle = db.scalar(
         select(SalaryCycle).where(

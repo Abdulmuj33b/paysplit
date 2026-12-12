@@ -27,6 +27,7 @@ def collection_result(payment: PaymentTransaction):
         "currency": payment.currency,
         "status": payment.status,
         "provider": payment.provider,
+        "purpose": payment.purpose,
         "transfer_instructions": payment.provider_response,
     }
 
@@ -49,8 +50,8 @@ async def initialize_collection(
     ).first()
 
     if existing:
-        if existing.amount_kobo != payload.amount_kobo:
-            raise HTTPException(409, "Idempotency key used with another amount.")
+        if existing.amount_kobo != payload.amount_kobo or existing.purpose != payload.purpose:
+            raise HTTPException(409, "Idempotency key reused with a different amount or purpose.")
 
         if existing.provider_response is not None:
             return collection_result(existing)
@@ -70,6 +71,7 @@ async def initialize_collection(
         reference=f"PS-{uuid.uuid4().hex}",
         idempotency_key=payload.idempotency_key,
         amount_kobo=payload.amount_kobo,
+        purpose=payload.purpose,
         currency="NGN",
         status="pending",
     )

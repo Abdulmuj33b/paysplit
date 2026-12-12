@@ -30,6 +30,7 @@ def run_salary_cycle_batch(
             )
             .where(
                 PaymentTransaction.status == "successful",
+                PaymentTransaction.purpose == "salary",
                 PaymentTransaction.currency == "NGN",
                 SalaryCycle.id.is_(None),
             )

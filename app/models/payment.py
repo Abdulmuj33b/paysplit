@@ -69,6 +69,12 @@ class PaymentTransaction(Base):
         nullable=False,
     )
 
+    purpose: Mapped[str] = mapped_column(
+        String(30),
+        default="salary",
+        nullable=False,
+    )
+
     status: Mapped[str] = mapped_column(
         String(20),
         default="pending",
@@ -84,6 +90,10 @@ class PaymentTransaction(Base):
         CheckConstraint(
             "amount_kobo > 0",
             name="ck_payment_positive_amount",
+        ),
+        CheckConstraint(
+            "purpose IN ('salary', 'wallet_funding')",
+            name="ck_payment_valid_purpose",
         ),
         CheckConstraint(
             "status IN ('pending', 'successful', 'failed')",
