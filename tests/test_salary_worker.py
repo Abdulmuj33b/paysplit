@@ -14,7 +14,7 @@ def test_worker_processes_salary_once(db):
 
     def session_factory():
         return Session(
-            bind=db.get_bind(),
+            bind=db.connection(),
             join_transaction_mode="create_savepoint",
         )
 

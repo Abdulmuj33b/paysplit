@@ -35,3 +35,4 @@ htmlcov/
 # Sensitive local files
 app/password.txt
 *.secret
+.env.test
