@@ -2,7 +2,7 @@ import hmac
 import uuid
 from decimal import Decimal, InvalidOperation
 
-from fastapi import APIRouter, Depends, HTTPException, Request, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -210,10 +210,12 @@ async def verify_collection(
     if received_kobo != Decimal(payment.amount_kobo):
         raise HTTPException(400, "Payment amount mismatch.")
 
-    provider_transaction_id = str(data.get("id", ""))
+    provider_id = data.get("id")
 
-    if not provider_transaction_id:
+    if provider_id is None or not str(provider_id).strip():
         raise HTTPException(502, "Flutterwave transaction ID is missing.")
+
+    provider_transaction_id = str(provider_id)
 
     try:
         # Lock the payment so concurrent verification requests
@@ -249,7 +251,7 @@ async def verify_collection(
         ledger_transaction, created = post_ledger_transaction(
             db=db,
             reference=f"PAYIN:{payment.reference}",
-            description=f"Wallet funding via Flutterwave: {payment.reference}",
+            description=f"{payment.purpose.replace('_', ' ').title()} via Flutterwave: {payment.reference}",
             entries=[
                 {
                     "account_id": collection_account.id,
