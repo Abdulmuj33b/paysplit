@@ -9,6 +9,8 @@ from app.api.kyc import router as kyc_router
 from app.api.payments import router as payments_router
 from app.api.wallets import router as wallets_router
 from app.api.wallet_transactions import router as wallet_transactions_router
+from app.api.salary_cycles import router as salary_cycles_router
+from app.api.payouts import router as payouts_router
 
 from app.core.config import settings
 from app.database.connection import get_db
@@ -27,6 +29,8 @@ app.include_router(kyc_router)
 app.include_router(payments_router)
 app.include_router(wallets_router)
 app.include_router(wallet_transactions_router)
+app.include_router(salary_cycles_router)
+app.include_router(payouts_router)
 @app.get("/")
 def root():
     return {

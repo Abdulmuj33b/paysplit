@@ -19,6 +19,7 @@ class Settings(BaseSettings):
 
     # Payment provider configuration
     PAYMENT_PROVIDER: str = "flutterwave"
+    AUTOMATIC_PAYOUTS_ENABLED: bool = False
     FLW_BASE_URL: str = "https://api.flutterwave.com/v3"
     FLW_SECRET_KEY: str
     FLW_PUBLIC_KEY: str
